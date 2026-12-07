@@ -1,0 +1,6 @@
+[2026-12-01T23:10:30.547Z] server:started: 3000
+[2026-12-01T23:10:40.548Z] server:stopped: -
+[2026-12-01T23:11:05.890Z] server:started: 3000
+[2026-12-01T23:11:08.884Z] request:received: {"url":"/order/42","method":"GET"}
+[2026-12-01T23:11:09.046Z] request:received: {"url":"/favicon.ico","method":"GET"}
+[2026-12-01T23:11:15.903Z] server:stopped: -
