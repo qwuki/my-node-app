@@ -1,0 +1,85 @@
+{
+  "directory": ".",
+  "variant": 10,
+  "totalFolders": 11,
+  "totalFiles": 25,
+  "totalSizeBytes": 14604,
+  "totalSizeKB": 14.26,
+  "totalSizeMB": 0.01,
+  "extensions": {
+    ".txt": {
+      "count": 9,
+      "size": 1040
+    },
+    ".md": {
+      "count": 8,
+      "size": 590
+    },
+    ".js": {
+      "count": 6,
+      "size": 12727
+    },
+    "(без расширения)": {
+      "count": 1,
+      "size": 0
+    },
+    ".json": {
+      "count": 1,
+      "size": 247
+    }
+  },
+  "top5Biggest": [
+    {
+      "name": "task3.js",
+      "size": 4200,
+      "path": "task3.js"
+    },
+    {
+      "name": "task2.js",
+      "size": 3506,
+      "path": "task2.js"
+    },
+    {
+      "name": "utils.js",
+      "size": 2320,
+      "path": "utils.js"
+    },
+    {
+      "name": "task1.js",
+      "size": 1705,
+      "path": "task1.js"
+    },
+    {
+      "name": "config.js",
+      "size": 660,
+      "path": "config.js"
+    }
+  ],
+  "top5Smallest": [
+    {
+      "name": ".gitignore",
+      "size": 0,
+      "path": ".gitignore"
+    },
+    {
+      "name": "README.md",
+      "size": 61,
+      "path": "project_10\\data\\README.md"
+    },
+    {
+      "name": "README.md",
+      "size": 61,
+      "path": "project_10\\data\\input\\README.md"
+    },
+    {
+      "name": "info.txt",
+      "size": 61,
+      "path": "project_10\\data\\input\\info.txt"
+    },
+    {
+      "name": "info.txt",
+      "size": 61,
+      "path": "project_10\\data\\info.txt"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+node_modules/
+.env
+.DS_Store
+
+# ЛР 13
+data/
+data-promises/
+data-hybrid/
+test-data/
+test-data-promises/
+test-data-hybrid/
+benchmark-data/
+
+# ЛР 14
+data_*.txt
+filtered_*.txt
+source_*/
+backup_*/
+backup_*.zip
+project_*/
