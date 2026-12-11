@@ -1,13 +1,18 @@
 {
-  "name": "my-node-app",
+  "name": "lab15-koa",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Лабораторная работа №15: сервер на Koa.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "task1": "node task1.js",
+    "task2": "node task2.js",
+    "task3": "node task3.js",
+    "task4": "node task4.js",
+    "task5": "node task5.js"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "dependencies": {
+    "@koa/router": "^15.7.1",
+    "koa": "^3.3.0",
+    "koa-bodyparser": "^4.4.1"
+  }
 }
