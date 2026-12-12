@@ -1,15 +1,10 @@
-# ЛР №17 — CLI-приложения
+# ЛР №18 — модуль os (группа ББМО-01-23)
 
-Студент: Лискович Егор Вадимович, вариант 10, группа ББМО-01-23.
+    node os-info.js
+    node os-resources.js [--threshold=90]
+    node os-network.js
+    node os-monitor.js --snapshot
+    node os-monitor.js --stress --history
+    node os-monitor.js          # Ctrl+C для выхода
 
-    npm install
-
-| Задание | Запуск |
-|---|---|
-| 1. process.argv | `node tasks/task1.js` / `greet "Иван"` / `info` |
-| 2. commander | `node tasks/task2.js --help` / `generate --type pdf -o report.pdf -v` |
-| 3. inquirer | `node tasks/task3.js init` |
-| 4. chalk/ora/cli-progress | `node tasks/task4.js process --files a.txt b.txt` |
-| 5. полноценное CLI | `node bin/my-cli.js --help` или `npm link` → `my-cli --help` |
-
-Тесты: `npm test`. Бинарник: `npm run build:bin` (папка `release/`).
+Общий код сбора данных — в sysinfo.js.

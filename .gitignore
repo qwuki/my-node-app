@@ -10,3 +10,9 @@ report.pdf
 result.json
 output.*
 coverage/
+monitor.log
+release/
+report.pdf
+result.json
+output.*
+coverage/
