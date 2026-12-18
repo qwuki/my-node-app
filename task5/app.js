@@ -24,8 +24,8 @@ async function main() {
   logger.info(`Миграции применены: ${applied}`);
 
   const app = new Koa();
-  app.use(errorHandler);                                   // 1. ловит всё
-  app.use(requestLogger);                                  // 2. лог HTTP
+  app.use(requestLogger);                                  // 1. лог HTTP (внешний, видит итоговый статус)
+  app.use(errorHandler);                                   // 2. ловит всё
   app.use(dbMiddleware(db));                               // 3. ctx.db на раннем этапе
   app.use(bodyParser({ jsonLimit: config.bodyLimit, enableTypes: ['json'] })); // ограничение тела
   app.use(cacheMiddleware);                                // 4. кэш GET / инвалидация
