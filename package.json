@@ -1,13 +1,25 @@
 {
-  "name": "my-node-app",
+  "name": "lab23-mongodb",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "ЛР23: MongoDB средствами Node.js (группа ББМО-01-23)",
+  "main": "task5/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "task1": "node task1/mongodb-connect.js",
+    "task1:baduri": "node task1/mongodb-connect.js --bad-uri",
+    "task2": "node task2/mongodb-crud.js",
+    "task3": "node task3/mongodb-advanced.js",
+    "task4": "node task4/mongodb-transactions.js",
+    "task5": "node task5/app.js",
+    "start": "node task5/app.js",
+    "mongo:init": "node scripts/init-replica.js",
+    "seed": "node scripts/seed.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "dependencies": {
+    "@koa/router": "^12.0.1",
+    "dotenv": "^16.4.5",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "mongodb": "^6.9.0",
+    "ws": "^8.18.0"
+  }
 }
