@@ -1,0 +1,30 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build:
+      context: ../..
+      dockerfile: task5/docker/Dockerfile
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: bbmo_01_23
+      GROUP_NAME: ББМО-01-23
+      PORT: 3000
+      WS_PORT: 3001
+      JWT_SECRET: change-me
+      JWT_REFRESH_SECRET: change-me-too
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:

@@ -1,13 +1,42 @@
 {
-  "name": "my-node-app",
+  "name": "lab24-koa-rest",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "ЛР24: REST API для пользователей на MongoDB + Koa.js (группа ББМО-01-23)",
+  "main": "task5/src/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "task1": "node task1/app.js",
+    "task2": "node task2/app.js",
+    "task3": "node task3/app.js",
+    "task4": "node task4/app.js",
+    "task5": "node task5/src/app.js",
+    "start": "node task5/src/app.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --coverage --runInBand",
+    "lint": "eslint task5/src --ext .js",
+    "migrate": "node task5/scripts/migrate.js up",
+    "migrate:rollback": "node task5/scripts/migrate.js down",
+    "seed": "node task5/scripts/seed.js",
+    "docker:up": "docker compose -f task5/docker/docker-compose.yml up --build"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "@koa/router": "^12.0.1",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "koa-helmet": "^7.0.2",
+    "koa-ratelimit": "^5.0.1",
+    "koa2-swagger-ui": "^5.10.0",
+    "mongodb": "^6.9.0",
+    "swagger-jsdoc": "^6.2.8",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.1.2",
+    "supertest": "^7.0.0"
+  }
 }
