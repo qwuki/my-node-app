@@ -1,0 +1,151 @@
+{
+  "variant": 10,
+  "totalFiles": 29,
+  "files": [
+    {
+      "path": "docs/item_1.txt",
+      "size": 5000,
+      "ext": ".txt"
+    },
+    {
+      "path": "docs/item_2.md",
+      "size": 9000,
+      "ext": ".md"
+    },
+    {
+      "path": "docs/item_3.json",
+      "size": 12993,
+      "ext": ".json"
+    },
+    {
+      "path": "file_1.txt",
+      "size": 5048,
+      "ext": ".txt"
+    },
+    {
+      "path": "file_10.txt",
+      "size": 614400,
+      "ext": ".txt"
+    },
+    {
+      "path": "file_11.js",
+      "size": 35048,
+      "ext": ".js"
+    },
+    {
+      "path": "file_12.json",
+      "size": 38040,
+      "ext": ".json"
+    },
+    {
+      "path": "file_13.md",
+      "size": 41048,
+      "ext": ".md"
+    },
+    {
+      "path": "file_14.jpg",
+      "size": 1258291,
+      "ext": ".jpg"
+    },
+    {
+      "path": "file_15.png",
+      "size": 47048,
+      "ext": ".png"
+    },
+    {
+      "path": "file_16.gif",
+      "size": 50048,
+      "ext": ".gif"
+    },
+    {
+      "path": "file_17.log",
+      "size": 53048,
+      "ext": ".log"
+    },
+    {
+      "path": "file_18.csv",
+      "size": 56048,
+      "ext": ".csv"
+    },
+    {
+      "path": "file_19.txt",
+      "size": 59048,
+      "ext": ".txt"
+    },
+    {
+      "path": "file_2.js",
+      "size": 8048,
+      "ext": ".js"
+    },
+    {
+      "path": "file_20.js",
+      "size": 62048,
+      "ext": ".js"
+    },
+    {
+      "path": "file_3.json",
+      "size": 11039,
+      "ext": ".json"
+    },
+    {
+      "path": "file_4.md",
+      "size": 14048,
+      "ext": ".md"
+    },
+    {
+      "path": "file_5.jpg",
+      "size": 17048,
+      "ext": ".jpg"
+    },
+    {
+      "path": "file_6.png",
+      "size": 20048,
+      "ext": ".png"
+    },
+    {
+      "path": "file_7.gif",
+      "size": 1572864,
+      "ext": ".gif"
+    },
+    {
+      "path": "file_8.log",
+      "size": 26048,
+      "ext": ".log"
+    },
+    {
+      "path": "file_9.csv",
+      "size": 29048,
+      "ext": ".csv"
+    },
+    {
+      "path": "images/item_1.jpg",
+      "size": 5000,
+      "ext": ".jpg"
+    },
+    {
+      "path": "images/item_2.png",
+      "size": 9000,
+      "ext": ".png"
+    },
+    {
+      "path": "images/item_3.gif",
+      "size": 13000,
+      "ext": ".gif"
+    },
+    {
+      "path": "scripts/item_1.js",
+      "size": 5000,
+      "ext": ".js"
+    },
+    {
+      "path": "scripts/item_2.js",
+      "size": 9000,
+      "ext": ".js"
+    },
+    {
+      "path": "scripts/item_3.txt",
+      "size": 13000,
+      "ext": ".txt"
+    }
+  ]
+}

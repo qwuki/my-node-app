@@ -1,0 +1,11 @@
+[2026-12-07T06:38:29.099Z] server:started: {"port":3000}
+[2026-12-07T06:38:38.562Z] request:received: {"url":"/order/42","method":"GET"}
+[2026-12-07T06:38:38.657Z] request:received: {"url":"/favicon.ico","method":"GET"}
+[2026-12-07T06:38:39.112Z] server:stopped: {}
+[2026-12-11 12:39:48] GET /api/users - 7ms
+[2026-12-11 12:39:54] GET / - 98ms
+[2026-12-11 12:40:16] GET / - 1ms
+[2026-12-11 12:40:37] GET /protected - 4ms
+[2026-12-11 12:42:19] GET /protected - 0ms
+[2026-12-11 12:43:55] GET /error - 1ms
+[2026-12-12 09:33:42] GET /protected - 79ms

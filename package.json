@@ -1,13 +1,23 @@
 {
-  "name": "my-node-app",
+  "name": "lab22-mysql",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "ЛР22: подключение к MySQL и работа с БД (группа ББМО-01-23)",
+  "main": "task5/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "task1": "node task1/mysql-connect.js",
+    "task1:badpass": "node task1/mysql-connect.js --bad-password",
+    "task2": "node task2/mysql-crud.js",
+    "task3": "node task3/mysql-errors.js",
+    "task4": "node task4/mysql-dao.js",
+    "start": "node task5/app.js",
+    "migrate": "node task5/migrate.js up",
+    "migrate:rollback": "node task5/migrate.js down"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "dependencies": {
+    "@koa/router": "^12.0.1",
+    "dotenv": "^16.4.5",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "mysql2": "^3.11.0"
+  }
 }

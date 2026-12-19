@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS `groups` (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(20) NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO `groups` (name) SELECT DISTINCT group_name FROM students;
+
+ALTER TABLE students
+  ADD CONSTRAINT fk_students_group FOREIGN KEY (group_name) REFERENCES `groups`(name);
+
+-- DOWN
+ALTER TABLE students DROP FOREIGN KEY fk_students_group;
+DROP TABLE IF EXISTS `groups`;
