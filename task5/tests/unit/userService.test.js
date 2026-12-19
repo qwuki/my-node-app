@@ -34,8 +34,9 @@ describe('create', () => {
     });
 
     expect(r._id).toBe('new-id');
-    expect(r.password).not.toBe('secret123');
-    expect(await bcrypt.compare('secret123', r.password)).toBe(true);
+    const saved = User.create.mock.calls[0][1];
+    expect(saved.password).not.toBe('secret123');
+    expect(await bcrypt.compare('secret123', saved.password)).toBe(true);
     expect(notification.userChanged).toHaveBeenCalledWith('created', expect.objectContaining({ email: 'ivan@example.com' }));
   });
 
@@ -79,7 +80,7 @@ describe('update', () => {
   test('успешное обновление уведомляет', async () => {
     const updated = { _id: OID, name: 'Петр', email: 'p@example.com' };
     User.update.mockResolvedValue(updated);
-    await expect(service.update(db, OID, { name: 'Петр' })).resolves.toBe(updated);
+    await expect(service.update(db, OID, { name: 'Петр' })).resolves.toEqual(updated);
     expect(notification.userChanged).toHaveBeenCalledWith('updated', updated);
   });
 });

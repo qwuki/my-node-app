@@ -29,7 +29,10 @@ const options = {
       },
     },
   },
-  apis: [path.join(__dirname, '..', 'routes', '*.js'), path.join(__dirname, '..', 'controllers', '*.js')],
+  apis: [
+    path.join(__dirname, '..', 'routes', '*.js'),
+    path.join(__dirname, '..', 'controllers', '*.js'),
+  ].map((p) => p.replace(/\\/g, '/')), // glob на Windows требует прямые слэши
 };
 
 module.exports = swaggerJsdoc(options);

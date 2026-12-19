@@ -6,11 +6,13 @@ const ts = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 const log = (msg) => console.log(`[${ts()}] [SERVICE] ${msg}`);
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
+// не отдаём наружу хэши паролей и служебные поля
+const pub = (u) => { if (!u) return u; const { password, refreshTokenHash, ...rest } = u; return rest; };
 
 module.exports = {
   async list(db) {
     log('Получение списка пользователей');
-    return User.findAll(db);
+    return (await User.findAll(db)).map(pub);
   },
 
   async get(db, id) {
@@ -18,7 +20,7 @@ module.exports = {
     if (!User.toObjectId(id)) throw httpError(400, 'Invalid id');
     const user = await User.findById(db, id);
     if (!user) throw httpError(404, 'User not found');
-    return user;
+    return pub(user);
   },
 
   async create(db, data) {
@@ -35,7 +37,7 @@ module.exports = {
     }
     const r = await User.create(db, doc);
     log(`Email отправлен: ${data.email}`); // имитация отправки письма
-    return { _id: r.insertedId, ...doc };
+    return pub({ _id: r.insertedId, ...doc });
   },
 
   async update(db, id, data) {
@@ -53,7 +55,7 @@ module.exports = {
     if (doc.password) doc.password = await bcrypt.hash(doc.password, 10);
     const user = await User.update(db, id, doc);
     if (!user) throw httpError(404, 'User not found');
-    return user;
+    return pub(user);
   },
 
   async remove(db, id) {

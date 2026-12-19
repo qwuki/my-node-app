@@ -43,7 +43,8 @@ t('GET /health -> ok', async () => {
 
 t('все ответы содержат X-Group', async () => {
   const res = await request(app.callback()).get('/api/users');
-  expect(res.headers['x-group']).toBe('ББМО-01-23');
+  // HTTP-заголовки только ASCII, поэтому кириллица передаётся в percent-encoding
+  expect(res.headers['x-group']).toBe(encodeURIComponent('ББМО-01-23'));
 });
 
 t('POST /api/users без токена -> 401', async () => {

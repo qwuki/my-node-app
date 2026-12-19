@@ -2,8 +2,12 @@
 const Router = require('@koa/router');
 const metrics = require('../services/metrics');
 const cache = require('../services/cache');
+const swaggerSpec = require('../docs/swagger');
 
 const router = new Router();
+
+// OpenAPI-спецификация для Swagger UI
+router.get('/api-docs.json', (ctx) => { ctx.body = swaggerSpec; });
 
 /**
  * @swagger

@@ -4,7 +4,6 @@ const bodyParser = require('koa-bodyparser');
 const helmet = require('koa-helmet');
 const cors = require('@koa/cors');
 const ratelimit = require('koa-ratelimit');
-const { koaSwagger } = require('koa2-swagger-ui');
 
 const config = require('../../config');
 const { connect } = require('./db');
@@ -15,19 +14,19 @@ const dbMiddleware = require('./middleware/db');
 const nosqlGuard = require('./middleware/nosql');
 const cacheMiddleware = require('./middleware/cache');
 const metricsMiddleware = require('./middleware/metrics');
+const swagger = require('./middleware/swagger');
 
 const users = require('./routes/users');
 const auth = require('./routes/auth');
 const admin = require('./routes/admin');
 const system = require('./routes/system');
 const User = require('./models/user');
-const swaggerSpec = require('./docs/swagger');
 const { startWs, stopWs } = require('./ws');
 
 // Фабрика приложения (используется и в тестах).
 function createApp(db) {
   const app = new Koa();
-  app.use(async (ctx, next) => { ctx.set('X-Group', config.group); await next(); });
+  app.use(async (ctx, next) => { ctx.set('X-Group', encodeURIComponent(config.group)); await next(); }); // HTTP-заголовки только ASCII
   app.use(httpLogger);                                       // 1. лог (внешний, видит статус)
   app.use(errorHandler);                                     // 2. централизованные ошибки
   app.use(metricsMiddleware);                                // 3. метрики
@@ -41,7 +40,7 @@ function createApp(db) {
   app.use(bodyParser({ jsonLimit: '1mb' }));                 // 7. ограничение тела
   app.use(nosqlGuard);                                      // 8. защита от NoSQL-инъекций
   app.use(cacheMiddleware);                                 // 9. кэш GET + инвалидация
-  app.use(koaSwagger({ routePrefix: '/api-docs', swaggerOptions: { spec: swaggerSpec } }));
+  app.use(swagger);                                         // 10. Swagger UI (локальные ассеты)
   app.use(system.routes()).use(system.allowedMethods());
   app.use(users.routes()).use(users.allowedMethods());
   app.use(auth.routes()).use(auth.allowedMethods());

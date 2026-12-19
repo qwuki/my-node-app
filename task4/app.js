@@ -23,7 +23,7 @@ const ALLOWED_ORIGINS = ['http://localhost:3000', 'http://localhost:5173'];
   console.log('[INFO] MongoDB подключена (индексы email unique, text)');
 
   const app = new Koa();
-  app.use(async (ctx, next) => { ctx.set('X-Group', config.group); await next(); });
+  app.use(async (ctx, next) => { ctx.set('X-Group', encodeURIComponent(config.group)); await next(); }); // HTTP-заголовки только ASCII
   app.use(helmet());                                       // заголовки безопасности
   app.use(cors({ origin: (ctx) => (ALLOWED_ORIGINS.includes(ctx.get('Origin')) ? ctx.get('Origin') : '') })); // белый список
   app.use(ratelimit({                                       // 100 запросов/мин на IP

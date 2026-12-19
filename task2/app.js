@@ -15,7 +15,7 @@ const User = require('./models/user');
   console.log('[INFO] MongoDB подключена (индекс users.email unique)');
 
   const app = new Koa();
-  app.use(async (ctx, next) => { ctx.set('X-Group', config.group); await next(); });
+  app.use(async (ctx, next) => { ctx.set('X-Group', encodeURIComponent(config.group)); await next(); }); // HTTP-заголовки только ASCII
   app.use(logger);
   app.use(errorHandler);
   app.use(dbMiddleware(db));

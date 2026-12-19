@@ -29,9 +29,9 @@
     "koa-bodyparser": "^4.4.1",
     "koa-helmet": "^7.0.2",
     "koa-ratelimit": "^5.0.1",
-    "koa2-swagger-ui": "^5.10.0",
     "mongodb": "^6.9.0",
     "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-dist": "^5.36.0",
     "ws": "^8.18.0"
   },
   "devDependencies": {

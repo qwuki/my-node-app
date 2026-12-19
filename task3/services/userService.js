@@ -5,13 +5,15 @@ const User = require('../models/user');
 const ts = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 const log = (msg) => console.log(`[${ts()}] [SERVICE] ${msg}`);
 const httpError = (status, message) => Object.assign(new Error(message), { status });
+// не отдаём наружу хэши паролей и служебные поля
+const pub = (u) => { if (!u) return u; const { password, refreshTokenHash, ...rest } = u; return rest; };
 
 module.exports = {
   async list(db, q = {}) {
     const { data, total } = await User.findAll(db, q);
     const limit = q.limit || 10;
     const page = q.page || 1;
-    return { data, pagination: { total, page, limit, pages: Math.ceil(total / limit) } };
+    return { data: data.map(pub), pagination: { total, page, limit, pages: Math.ceil(total / limit) } };
   },
 
   async get(db, id) {
@@ -19,7 +21,7 @@ module.exports = {
     if (!User.toObjectId(id)) throw httpError(400, 'Invalid id');
     const user = await User.findById(db, id);
     if (!user) throw httpError(404, 'User not found');
-    return user;
+    return pub(user);
   },
 
   async create(db, data) {
@@ -33,7 +35,7 @@ module.exports = {
     if (doc.password) { doc.password = await bcrypt.hash(doc.password, 10); log('Пароль хэширован (bcrypt)'); }
     const r = await User.create(db, doc);
     log(`Email отправлен: ${data.email}`); // имитация
-    return { _id: r.insertedId, ...doc };
+    return pub({ _id: r.insertedId, ...doc });
   },
 
   async update(db, id, data) {
@@ -47,7 +49,7 @@ module.exports = {
     if (doc.password) doc.password = await bcrypt.hash(doc.password, 10);
     const user = await User.update(db, id, doc);
     if (!user) throw httpError(404, 'User not found');
-    return user;
+    return pub(user);
   },
 
   async remove(db, id) {
@@ -60,7 +62,7 @@ module.exports = {
   async search(db, q) {
     if (!q || !q.trim()) throw httpError(400, 'Параметр q обязателен');
     log(`Поиск: ${q}`);
-    return User.search(db, q);
+    return (await User.search(db, q)).map(pub);
   },
 
   async stats(db) {
