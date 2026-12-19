@@ -15,7 +15,7 @@ async function main() {
 
     console.log(`=== Коллекция students (группа ${GROUP}) ===\n`);
     await students.deleteMany({});
-    await students.dropIndex('group_name_1').catch(() => {});
+    await students.dropIndexes().catch(() => {}); // убираем индексы прошлых заданий (email unique и т.д.)
 
     // ---------- INSERT ----------
     console.log('--- INSERT ---');
@@ -68,7 +68,7 @@ async function main() {
 
     // ---------- DELETE ----------
     console.log('\n--- DELETE ---');
-    const d1 = await students.deleteOne({ name: 'Олег' });
+    const d1 = await students.deleteOne({ name: 'Анна' });
     console.log(`✔ deleteOne: deletedCount=${d1.deletedCount}`);
     const d2 = await students.deleteMany({ grade: { $lt: 3 } });
     console.log(`✔ deleteMany (grade < 3): deletedCount=${d2.deletedCount}`);

@@ -1,6 +1,7 @@
 // ЛР23, задание 3: курсоры, агрегации, потоковая обработка, индексы, текстовый поиск.
 // Запуск: node task3/mongodb-advanced.js   (SEED_COUNT=... можно переопределить объём)
 const { MongoClient } = require('mongodb');
+const { spawnSync } = require('child_process');
 const config = require('../config');
 
 const GROUP = config.group;
@@ -76,7 +77,21 @@ async function memoryDemo(students) {
     return n;
   });
   console.log(`for await:  обработано ${iter.result} документов за ${(iter.ms / 1000).toFixed(2)} сек, пик ${mb(iter.peak)} МБ`);
-  console.log(`✔ Итерация экономит ${Math.max(0, arr.peak - iter.peak)} МБ (документов одинаково: ${arr.result === iter.result})`);
+  console.log(`✔ Итерация экономит ${mb(Math.max(0, arr.peak - iter.peak))} МБ (документов одинаково: ${arr.result === iter.result})`);
+
+  // Честная демонстрация OOM: дочерний процесс с ограниченным heap (96 МБ)
+  const child = (mode) => {
+    const r = spawnSync(process.execPath, ['--max-old-space-size=96', __filename, '--mem-child', mode], { encoding: 'utf8' });
+    const out = (r.stderr || '') + (r.stdout || '');
+    const oom = /heap out of memory|Reached heap limit/i.test(out);
+    const last = out.trim().split('\n').filter(Boolean).pop() || '';
+    return { ok: r.status === 0, oom, tail: oom ? 'JavaScript heap out of memory' : last };
+  };
+  const arrChild = child('toArray');
+  const iterChild = child('iterate');
+  console.log('\nДочерний процесс с ограничением heap 96 МБ:');
+  console.log(`  toArray(): ${arrChild.ok ? 'успех' : `✖ ${arrChild.tail}`}`);
+  console.log(`  for await: ${iterChild.ok ? `✔ ${iterChild.tail}` : `✖ ${iterChild.tail}`}`);
 }
 
 async function aggregationDemo(db, students) {
@@ -141,10 +156,10 @@ async function indexDemo(students) {
 async function textSearchDemo(students) {
   console.log('\n=== Текстовый поиск ===');
   console.log(`✔ Создан текстовый индекс: ${await students.createIndex({ name: 'text' })}`);
-  const found = await students.find({ $text: { $search: 'Иван' } }, { score: { $meta: 'textScore' }, name: 1 })
+  const found = await students.find({ $text: { $search: 'Иван' } }, { projection: { score: { $meta: 'textScore' }, name: 1 } })
     .sort({ score: { $meta: 'textScore' } }).limit(5).toArray();
   console.log(`find({ $text: { $search: "Иван" } }) — показаны 5 из найденных:`);
-  found.forEach((s) => console.log(`  score=${s.score.toFixed(2)}, name="${s.name}"`));
+  found.forEach((s) => console.log(`  score=${Number(s.score).toFixed(2)}, name="${s.name}"`));
 }
 
 async function main() {
@@ -175,4 +190,25 @@ async function main() {
   }
 }
 
-main();
+// Режим дочернего процесса для сравнения памяти (heap ограничен снаружи).
+if (process.argv.includes('--mem-child')) {
+  (async () => {
+    const client = new MongoClient(config.mongoUri);
+    try {
+      await client.connect();
+      const students = client.db(config.dbName).collection('students');
+      if (process.argv.includes('toArray')) {
+        const all = await students.find({}).toArray();
+        console.log(`OK toArray: ${all.length}`);
+      } else {
+        let n = 0;
+        for await (const doc of students.find({}).batchSize(1000)) n++;
+        console.log(`OK iterate: ${n}`);
+      }
+    } finally {
+      await client.close();
+    }
+  })().catch((e) => { console.error(`FAIL ${e.message}`); process.exit(1); });
+} else {
+  main();
+}

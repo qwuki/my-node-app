@@ -108,9 +108,11 @@ async function readPreferenceDemo(uri) {
   const modes = ['primary', 'primaryPreferred', 'secondaryPreferred', 'nearest'];
   for (const mode of modes) {
     const c = new MongoClient(uri, { readPreference: mode });
-    const t0 = Date.now();
     await c.connect();
-    await c.db(config.dbName).command({ ping: 1 });
+    const db = c.db(config.dbName);
+    await db.command({ ping: 1 }); // прогрев соединения
+    const t0 = Date.now();
+    await db.command({ ping: 1 });
     const ms = Date.now() - t0;
     await c.close();
     console.log(`${(mode + ':').padEnd(20)} ${ms} мс${mode !== 'primary' ? ' (в одноузловом реплика-сете всё равно читает с primary)' : ''}`);
@@ -123,8 +125,7 @@ async function main() {
     await client.connect();
     const db = client.db(config.dbName);
     const students = db.collection('students');
-    await students.deleteMany({});
-    await students.dropIndexes().catch(() => {});
+    await students.drop().catch(() => {}); // чистая коллекция без валидаторов/индексов прошлых заданий
     await students.createIndex({ email: 1 }, { unique: true });
 
     const isReplica = await replicaSetInfo(db);

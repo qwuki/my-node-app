@@ -56,7 +56,7 @@ async function ensureCollection(db) {
   const col = db.collection('students');
   await col.createIndex({ group_name: 1 });
   await col.createIndex({ name: 'text' });
-  await col.createIndex({ email: 1 }, { unique: true, sparse: true });
+  await col.createIndex({ email: 1 }, { unique: true });
 }
 
 module.exports = { validateStudent, ensureCollection, ValidationError, GROUP_RE, JSON_SCHEMA };
